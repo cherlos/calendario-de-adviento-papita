@@ -190,16 +190,35 @@
     modalImage.alt = dayObj.title || `Día ${dayObj.day}`;
 
     // Si la extensión en data.js no coincide (ej. subiste .png o .jpeg), prueba alternativas automáticamente
-    const baseWithoutExt = dayObj.image.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+    const baseWithoutExt = dayObj.image.replace(/\.(jpg|jpeg|png|webp|heic)$/i, '');
     const candidates = [
       dayObj.image,
       `${baseWithoutExt}.jpeg`,
       `${baseWithoutExt}.png`,
       `${baseWithoutExt}.webp`,
+      `${baseWithoutExt}.heic`,
     ].filter((v, idx, arr) => arr.indexOf(v) === idx);
 
     let attempt = 0;
-    modalImage.onerror = () => {
+    modalImage.onerror = async () => {
+      const failedSrc = candidates[attempt];
+      // Si es .heic y el navegador no lo soporta nativamente (ej. Chrome/Android/Windows), convertir con heic2any
+      if (/\.heic$/i.test(failedSrc) && typeof window.heic2any === 'function') {
+        try {
+          const res = await fetch(failedSrc);
+          if (res.ok) {
+            const blob = await res.blob();
+            const converted = await window.heic2any({ blob, toType: 'image/jpeg', quality: 0.9 });
+            const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
+            modalImage.onerror = null;
+            modalImage.src = URL.createObjectURL(jpegBlob);
+            return;
+          }
+        } catch {
+          // Si falla (por ejemplo abriendo como file:// local), pasar al siguiente candidato
+        }
+      }
+
       attempt += 1;
       if (attempt < candidates.length) {
         modalImage.src = candidates[attempt];
