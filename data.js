@@ -122,10 +122,10 @@ const DAYS_DATA = [
   },
   {
     day: 18,
-    title: 'Un día más',
+    title: 'Te pienso mucho',
     image: 'assets/photos/dia-18.jpg',
-    phrase: 'Hoy celebramos un día más de todo lo bonito que construimos juntos.',
-    prize: 'Vale por una carta escrita a mano solo para ti.',
+    phrase: 'amorci me senti demasiado emocionado de hacerte el calendario casi todo de nuevo y bueno buscando las fotos no pude evitar ponerme un poco nostalgico y muy feliz, haces que se sienta tan especial todo, ay amorci te pienso más de lo que te imaginas, te quiero papita',
+    prize: 'un millon de besos y abrazos y salir a donde quieras bb',
     horseCoat: '#f4f1ea',
     horseMane: '#dad3c5',
   },
