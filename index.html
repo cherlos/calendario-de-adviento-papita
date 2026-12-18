@@ -20,7 +20,7 @@
 
     <!-- Colinas, cabaña, laguna y animales animados -->
     <svg class="landscape-hills" viewBox="0 0 1440 420" preserveAspectRatio="none">
-      <path class="hill-back" d="M0,210 Q320,120 720,195 T1440,175 L1440,420 L0,420 Z" />
+      <path class="hill-back" d="M0,210 Q320,120 720,195 Q1080,138 1440,182 L1440,420 L0,420 Z" />
       <path class="hill-mid" d="M0,255 Q420,185 880,245 T1440,225 L1440,420 L0,420 Z" />
       <path class="hill-front" d="M0,315 Q380,270 820,320 T1440,295 L1440,420 L0,420 Z" />
 
@@ -49,8 +49,21 @@
         <polygon points="16,16 -3,48 35,48" fill="#184029" />
       </g>
 
-      <!-- Cabaña acogedora con dos personas en la ventana (visible arriba a la derecha) -->
-      <g class="cozy-cabin" transform="translate(1030, 56) scale(1.22)">
+      <!-- Cabaña acogedora asentada en la colina con dos personas en la ventana y camino de piedritas -->
+      <g class="cozy-cabin" transform="translate(1030, 68) scale(1.2)">
+        <!-- Sombra en el piso para que no flote -->
+        <ellipse cx="75" cy="117" rx="74" ry="8" fill="rgba(12, 28, 18, 0.42)" />
+        <!-- Camino de piedritas desde la puerta -->
+        <g class="pebble-path">
+          <ellipse cx="38" cy="122" rx="9" ry="4" fill="#9a9387" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="28" cy="131" rx="8" ry="3.8" fill="#aba497" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="42" cy="134" rx="7" ry="3.5" fill="#8b8478" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="22" cy="142" rx="8.5" ry="4" fill="#9a9387" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="36" cy="146" rx="6.5" ry="3.2" fill="#b3aca0" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="14" cy="153" rx="9" ry="4.2" fill="#8f887c" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="29" cy="158" rx="7.5" ry="3.6" fill="#a8a194" stroke="#6d665c" stroke-width="1" />
+          <ellipse cx="8" cy="166" rx="8" ry="3.8" fill="#9c9589" stroke="#6d665c" stroke-width="1" />
+        </g>
         <!-- Humo de la chimenea -->
         <circle class="smoke smoke-1" cx="112" cy="-6" r="6" fill="rgba(235, 240, 248, 0.55)" />
         <circle class="smoke smoke-2" cx="116" cy="-18" r="8" fill="rgba(235, 240, 248, 0.42)" />
