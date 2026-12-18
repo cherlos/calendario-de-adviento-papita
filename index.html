@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de adviento de mi papita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rye&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="time-night">
+  <!-- Fondo dinámico según la hora del día -->
+  <div class="sky-backdrop" id="sky-backdrop" aria-hidden="true">
+    <div class="stars-layer" id="stars-layer"></div>
+    <div class="celestial-body" id="celestial-body"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <!-- Colinas y laguna -->
+    <svg class="landscape-hills" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <path class="hill-back" d="M0,210 Q320,120 720,195 T1440,175 L1440,420 L0,420 Z" />
+      <path class="hill-mid" d="M0,255 Q420,185 880,245 T1440,225 L1440,420 L0,420 Z" />
+      <path class="hill-front" d="M0,315 Q380,270 820,320 T1440,295 L1440,420 L0,420 Z" />
+      <!-- Laguna con patitos -->
+      <ellipse class="pond" cx="650" cy="318" rx="185" ry="34" />
+      <g class="pond-ducks" transform="translate(610, 305)">
+        <ellipse cx="0" cy="6" rx="10" ry="6" fill="#e5e0d5" />
+        <circle cx="-8" cy="0" r="4.5" fill="#e5e0d5" />
+        <polygon points="-13,0 -17,1.5 -12,3" fill="#e59a38" />
+        <ellipse cx="42" cy="10" rx="9" ry="5.5" fill="#6b5038" />
+        <circle cx="35" cy="4" r="4" fill="#2f6647" />
+        <polygon points="30,4 26,5.5 31,7" fill="#e59a38" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="page-container">
+    <!-- Cabecera limpia sobre el cielo -->
+    <header class="page-header">
+      <h1 id="stable-title">Calendario de adviento de mi papita</h1>
+      <p class="header-subtitle" id="stable-subtitle">
+        Del 6 al 31 de diciembre. Cada día se abre una puerta nueva del establo.
+      </p>
+    </header>
+
+    <!-- Cuadrícula de establos del 6 al 31 -->
+    <main class="stalls-section" aria-label="Puertas del establo del 6 al 31 de diciembre">
+      <div class="stalls-grid" id="stalls-grid"></div>
+    </main>
+
+    <!-- Controles discretos al pie para pruebas / vista previa -->
+    <footer class="creator-footer" id="creator-controls">
+      <span class="time-badge" id="time-badge">🌙 Noche</span>
+      <label class="creator-control">
+        <input type="checkbox" id="preview-toggle" />
+        <span>Vista previa (desbloquear todo)</span>
+      </label>
+      <select id="time-override" class="time-select" aria-label="Probar hora del día">
+        <option value="auto">Hora real (automático)</option>
+        <option value="dawn">🌅 Amanecer</option>
+        <option value="day">☀️ Día</option>
+        <option value="sunset">🌇 Atardecer</option>
+        <option value="night">🌙 Noche</option>
+      </select>
+      <button type="button" class="btn-reset" id="reset-progress-btn">Reiniciar puertas</button>
+    </footer>
+  </div>
+
+  <!-- Aviso cuando una puerta aún no se puede abrir -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal estilo tarjeta crema del modelo -->
+  <div class="modal-backdrop" id="surprise-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-day-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modal-day-title">Pequeñas cosas</h2>
+
+      <div class="modal-photo-wrap">
+        <img id="modal-image" src="" alt="Foto del día" />
+        <div class="photo-fallback" id="photo-fallback">
+          <span>📸</span>
+          <p>Foto del día <strong id="fallback-day-num">6</strong></p>
+          <small>Sube tu imagen en <code>assets/photos/</code></small>
+        </div>
+      </div>
+
+      <p class="modal-phrase" id="modal-phrase"></p>
+
+      <div class="modal-prize-box">
+        <div class="prize-label">Premio del día</div>
+        <p class="prize-text" id="modal-prize"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-close-modal" id="modal-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
