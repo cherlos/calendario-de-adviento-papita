@@ -283,6 +283,28 @@ body.time-sunset .window-glass {
   animation: tailSwish 2.2s ease-in-out infinite;
 }
 
+.meadow-horse-2 .horse-head-anim {
+  transform-origin: bottom right;
+  animation-delay: 1.3s;
+}
+.meadow-horse-2 .horse-tail-anim {
+  transform-origin: top left;
+  animation-delay: 0.8s;
+}
+
+/* Cabrita animada */
+.meadow-goat .goat-head-anim {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+  animation: goatBob 3.2s ease-in-out infinite;
+}
+
+@keyframes goatBob {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(12deg); }
+  70% { transform: rotate(-5deg); }
+}
+
 @keyframes horseNod {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(8deg); }
