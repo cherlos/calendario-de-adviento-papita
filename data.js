@@ -131,10 +131,10 @@ const DAYS_DATA = [
   },
   {
     day: 19,
-    title: 'Nuestra paz',
+    title: 'Magia celestial',
     image: 'assets/photos/dia-19.jpg',
-    phrase: 'Eres esa persona con la que hasta el silencio se siente cómodo.',
-    prize: 'Vale por un deseo pequeño que quieras pedir hoy.',
+    phrase: 'papita las palabras nunca seran suficientes para explicar lo que siento por ti me llenas de alegria, eres la magia celestial y eterea envuelta en divinidad que hace feliz mi vida',
+    prize: 'papa crj mrd (groserias con cariño) hazte las uñas si no me aso',
     horseCoat: '#252527',
     horseMane: '#121214',
   },
