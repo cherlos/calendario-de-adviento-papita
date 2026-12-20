@@ -140,10 +140,10 @@ const DAYS_DATA = [
   },
   {
     day: 20,
-    title: 'Risas juntos',
+    title: 'Ríe mucho, mi amor',
     image: 'assets/photos/dia-20.jpg',
-    phrase: 'Me haces reír incluso en los días en los que parece imposible.',
-    prize: 'Vale por una sesión de fotos juntos donde tú diriges.',
+    phrase: 'rie mucho, mi amor, que el cosmos sigue sin entender, cómo cabe tanta belleza entre tus labios.',
+    prize: 'un rico matcha',
     horseCoat: '#7e4a2b',
     horseMane: '#472512',
   },
