@@ -158,10 +158,10 @@ const DAYS_DATA = [
   },
   {
     day: 22,
-    title: 'Gracias por tanto',
+    title: 'Flores y cartas para ti',
     image: 'assets/photos/dia-22.jpg',
-    phrase: 'Gracias por cuidar de nosotros con tanto corazón.',
-    prize: 'Vale por un día libre de tareas: hoy descanso total para ti.',
+    phrase: 'bb como me encanta darte flores y aun mas escribirte cartas, me haces sentir muy feliz y aun mas feliz cuando te las entrego y te veo emocionada o feliz te quiero papa te extraño amorci',
+    prize: 'una canción jeje que la escucharas hoyyy wiii',
     horseCoat: '#7f8791',
     horseMane: '#434952',
   },
