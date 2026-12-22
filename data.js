@@ -149,10 +149,10 @@ const DAYS_DATA = [
   },
   {
     day: 21,
-    title: 'Mi primavera',
+    title: 'Lugares especiales contigo',
     image: 'assets/photos/dia-21.jpg',
-    phrase: 'Llegó el invierno, pero contigo siempre es primavera.',
-    prize: 'Vale por un capricho dulce de tu elección.',
+    phrase: 'amorci HACES QUE TODOS LOS LUGARES A LOS QUE VAYAMOS SEAN ESPECIALES, se siente tan bonito estar contigo jeje y aun nos faltan ir a muchos lugares más',
+    prize: 'una cita en museo larco bb',
     horseCoat: '#d2ae79',
     horseMane: '#efe1c2',
   },
