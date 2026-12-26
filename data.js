@@ -194,10 +194,10 @@ const DAYS_DATA = [
   },
   {
     day: 26,
-    title: 'Mi plan favorito',
+    title: 'Te extraño, papota',
     image: 'assets/photos/dia-26.jpg',
-    phrase: 'Después de tanta fiesta, mi plan favorito sigue siendo estar contigo.',
-    prize: 'Vale por un brunch o merienda especial.',
+    phrase: 'amorci  no existe calor mas acogedor que el que desprende de tu piel, ni paisaje más hermoso que el que esconde tus pupilas, te extraño papota',
+    prize: 'ir a ver doomsday jeje',
     horseCoat: '#7e4a2b',
     horseMane: '#472512',
   },
