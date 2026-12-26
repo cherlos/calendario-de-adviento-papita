@@ -661,6 +661,244 @@ body.time-sunset .window-glass {
 }
 
 /* ================================
+   ESTABLO ESPECIAL DÍA 25: NAVIDAD
+   ================================ */
+.stall-christmas {
+  border-color: #8f221b;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 195, 85, 0.35);
+}
+
+.stall-christmas .door {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.25) 0px,
+      rgba(0, 0, 0, 0.25) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    linear-gradient(180deg, #7c241d 0%, #571813 100%);
+}
+
+.stall-christmas .door-rail-top,
+.stall-christmas .door-rail-bottom,
+.stall-christmas .door-brace {
+  background: #1d4d2e;
+  border-color: #102e1b;
+}
+
+.stall-christmas .stall-plaque {
+  background: #c9a145;
+  border-color: #6b4e13;
+  color: #2b1806;
+}
+
+.xmas-roof-snow {
+  position: absolute;
+  top: -8px;
+  left: -6px;
+  right: -6px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #dce8f5 100%);
+  z-index: 9;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.xmas-lights {
+  position: absolute;
+  top: -2px;
+  left: 2px;
+  right: 2px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.xmas-lights span {
+  width: 7px;
+  height: 9px;
+  border-radius: 50%;
+  animation: xmasTwinkle 1.6s infinite alternate ease-in-out;
+}
+
+.xmas-lights span:nth-child(3n+1) { background: #ff4b4b; box-shadow: 0 0 8px #ff4b4b; }
+.xmas-lights span:nth-child(3n+2) { background: #ffd95c; box-shadow: 0 0 8px #ffd95c; animation-delay: 0.4s; }
+.xmas-lights span:nth-child(3n)   { background: #52e078; box-shadow: 0 0 8px #52e078; animation-delay: 0.8s; }
+
+@keyframes xmasTwinkle {
+  0% { opacity: 0.45; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+.xmas-wreath {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  font-size: 1.25rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.stall-christmas.is-open .xmas-wreath {
+  opacity: 0;
+}
+
+.xmas-tree-svg {
+  position: absolute;
+  left: 6px;
+  bottom: 24%;
+  width: 46%;
+  height: auto;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.2s;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.stall-christmas.is-open .xmas-tree-svg {
+  opacity: 1;
+}
+
+/* ================================
+   ESTABLO ESPECIAL DÍA 31: AÑO NUEVO
+   ================================ */
+.stall-newyear {
+  border-color: #d4a644;
+  background: radial-gradient(circle at 50% 42%, #2f3b6e 0%, #151b38 60%, #090c1c 100%);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(255, 215, 100, 0.4);
+}
+
+.stall-newyear .door {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 2px,
+      transparent 2px,
+      transparent 22px
+    ),
+    linear-gradient(180deg, #1b2447 0%, #10162e 100%);
+  border-color: #090d1f;
+}
+
+.stall-newyear .door-rail-top,
+.stall-newyear .door-rail-bottom,
+.stall-newyear .door-brace {
+  background: #b5892e;
+  border-color: #785816;
+}
+
+.stall-newyear .stall-plaque {
+  background: linear-gradient(180deg, #ffe27a, #c7952c);
+  border-color: #6b4b0e;
+  color: #1f1404;
+}
+
+.ny-garland {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  gap: 8px;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.stall-newyear.is-open .ny-garland {
+  opacity: 0;
+}
+
+.ny-fireworks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease 0.2s;
+}
+
+.stall-newyear.is-open .ny-fireworks {
+  opacity: 1;
+}
+
+.fw {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: fireworkBurst 2.2s infinite ease-out;
+}
+
+.fw-1 {
+  top: 22%;
+  left: 24%;
+  color: #ffd859;
+}
+
+.fw-2 {
+  top: 18%;
+  right: 22%;
+  color: #ff6ea8;
+  animation-delay: 0.7s;
+}
+
+.fw-3 {
+  top: 34%;
+  left: 52%;
+  color: #6be8ff;
+  animation-delay: 1.3s;
+}
+
+@keyframes fireworkBurst {
+  0% {
+    box-shadow:
+      0 0 0 0 currentColor,
+      0 0 0 0 currentColor,
+      0 0 0 0 currentColor,
+      0 0 0 0 currentColor,
+      0 0 0 0 currentColor,
+      0 0 0 0 currentColor;
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  70% {
+    box-shadow:
+      -18px -14px 0 0 currentColor,
+      18px -14px 0 0 currentColor,
+      -22px 6px 0 0 currentColor,
+      22px 6px 0 0 currentColor,
+      0 -22px 0 0 currentColor,
+      0 18px 0 0 currentColor;
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    box-shadow:
+      -24px -18px 0 0 currentColor,
+      24px -18px 0 0 currentColor,
+      -28px 8px 0 0 currentColor,
+      28px 8px 0 0 currentColor,
+      0 -28px 0 0 currentColor,
+      0 22px 0 0 currentColor;
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/* ================================
    CONTROLES DISCRETOS AL PIE
    ================================ */
 .creator-footer {

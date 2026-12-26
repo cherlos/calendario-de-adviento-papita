@@ -280,6 +280,8 @@
 
       if (!unlocked) stall.classList.add('is-locked');
       if (isOpen) stall.classList.add('is-open');
+      if (dayObj.day === 25) stall.classList.add('stall-christmas');
+      if (dayObj.day === 31) stall.classList.add('stall-newyear');
 
       const horseStyle = assignedHorseStyles.get(dayObj.day) || {
         coat: dayObj.horseCoat,
@@ -287,8 +289,49 @@
         isMini: dayObj.isMini,
       };
 
+      let interiorExtras = '';
+      let frameExtras = '';
+
+      if (dayObj.day === 25) {
+        frameExtras = `
+          <div class="xmas-roof-snow" aria-hidden="true"></div>
+          <div class="xmas-lights" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="xmas-wreath" aria-hidden="true">🎄</div>
+        `;
+        interiorExtras = `
+          <svg class="xmas-tree-svg" viewBox="0 0 60 80" aria-hidden="true">
+            <rect x="26" y="64" width="8" height="12" fill="#4e2e18" />
+            <polygon points="30,8 10,36 50,36" fill="#1e6b38" />
+            <polygon points="30,22 7,52 53,52" fill="#195c30" />
+            <polygon points="30,36 4,66 56,66" fill="#144d27" />
+            <polygon points="30,2 32.5,8 39,8 33.8,11.8 35.8,18 30,14.2 24.2,18 26.2,11.8 21,8 27.5,8" fill="#ffd95c" />
+            <circle cx="24" cy="31" r="2.5" fill="#e53935" />
+            <circle cx="37" cy="43" r="2.5" fill="#ffd54f" />
+            <circle cx="21" cy="57" r="2.5" fill="#4fc3f7" />
+            <circle cx="39" cy="59" r="2.5" fill="#e53935" />
+          </svg>
+        `;
+      } else if (dayObj.day === 31) {
+        frameExtras = `
+          <div class="ny-garland" aria-hidden="true">
+            <span>✨</span><span>🥂</span><span>✨</span>
+          </div>
+        `;
+        interiorExtras = `
+          <div class="ny-fireworks" aria-hidden="true">
+            <span class="fw fw-1"></span>
+            <span class="fw fw-2"></span>
+            <span class="fw fw-3"></span>
+          </div>
+        `;
+      }
+
       stall.innerHTML = `
+        ${frameExtras}
         <div class="stall-interior">
+          ${interiorExtras}
           ${createHorseSVG(horseStyle.coat, horseStyle.mane, horseStyle.isMini)}
           <div class="hay-floor"></div>
         </div>
