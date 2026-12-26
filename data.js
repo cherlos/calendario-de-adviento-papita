@@ -188,7 +188,7 @@ const DAYS_DATA = [
     title: 'Feliz Navidad',
     image: 'assets/photos/dia-25.jpg',
     phrase: '¡Feliz Navidad, mi amor! Que nunca nos falten motivos para sonreír juntos.',
-    prize: 'Vale por un plan especial navideño los dos solos.',
+    prize: 'lo mas bonito de esta sorpresa creo que no te lo esperarias nunca paplock jeje',
     horseCoat: '#252527',
     horseMane: '#121214',
   },
