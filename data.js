@@ -212,10 +212,10 @@ const DAYS_DATA = [
   },
   {
     day: 28,
-    title: 'Mi mejor equipo',
+    title: 'Mis mañanas contigo',
     image: 'assets/photos/dia-28.jpg',
-    phrase: 'Eres mi compañera de equipo favorita para todo lo que venga.',
-    prize: 'Vale por un masaje en cuello y espalda.',
+    phrase: 'quisiera que todas mis mañanas comenzaran con la alegria de saber que estas conmigo amorci loviu potato',
+    prize: 'dia de playita po estos dias',
     horseCoat: '#7f8791',
     horseMane: '#434952',
   },
