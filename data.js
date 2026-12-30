@@ -232,7 +232,7 @@ const DAYS_DATA = [
     day: 30,
     title: 'A un paso',
     image: 'assets/photos/dia-30.jpg',
-    phrase: 'A un paso de despedir el año, solo quiero seguir sumando días contigo.',
+    phrase: 'A un paso de despedir el año, solo quiero seguir sumando días contigo. Escuché esta música y me recordó a ti, se llama: MAGA - JAY WHEELER.',
     prize: 'Vale por un brindis especial y una lista de deseos para el año nuevo.',
     horseCoat: '#f4f1ea',
     horseMane: '#dad3c5',
