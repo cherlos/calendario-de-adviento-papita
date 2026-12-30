@@ -14,6 +14,7 @@
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalDayTitle = document.getElementById('modal-day-title');
   const modalImage = document.getElementById('modal-image');
+  const modalVideo = document.getElementById('modal-video');
   const photoFallback = document.getElementById('photo-fallback');
   const fallbackDayNum = document.getElementById('fallback-day-num');
   const modalPhrase = document.getElementById('modal-phrase');
@@ -186,54 +187,73 @@
     fallbackDayNum.textContent = dayObj.day;
 
     photoFallback.classList.remove('visible');
-    modalImage.style.display = 'block';
-    modalImage.alt = dayObj.title || `Día ${dayObj.day}`;
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.style.display = 'none';
 
-    // Si la extensión en data.js no coincide (ej. subiste .png o .jpeg), prueba alternativas automáticamente
-    const baseWithoutExt = dayObj.image.replace(/\.(jpg|jpeg|png|webp|heic)$/i, '');
-    const candidates = [
-      dayObj.image,
-      `${baseWithoutExt}.jpeg`,
-      `${baseWithoutExt}.png`,
-      `${baseWithoutExt}.webp`,
-      `${baseWithoutExt}.heic`,
-    ].filter((v, idx, arr) => arr.indexOf(v) === idx);
+    const mediaPath = dayObj.video || dayObj.image || '';
+    const isVideo = Boolean(dayObj.video) || /\.(mp4|mov|webm|m4v)$/i.test(mediaPath);
 
-    let attempt = 0;
-    modalImage.onerror = async () => {
-      const failedSrc = candidates[attempt];
-      // Si es .heic y el navegador no lo soporta nativamente (ej. Chrome/Android/Windows), convertir con heic2any
-      if (/\.heic$/i.test(failedSrc) && typeof window.heic2any === 'function') {
-        try {
-          const res = await fetch(failedSrc);
-          if (res.ok) {
-            const blob = await res.blob();
-            const converted = await window.heic2any({ blob, toType: 'image/jpeg', quality: 0.9 });
-            const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
-            modalImage.onerror = null;
-            modalImage.src = URL.createObjectURL(jpegBlob);
-            return;
-          }
-        } catch {
-          // Si falla (por ejemplo abriendo como file:// local), pasar al siguiente candidato
-        }
-      }
-
-      attempt += 1;
-      if (attempt < candidates.length) {
-        modalImage.src = candidates[attempt];
-      } else {
-        modalImage.style.display = 'none';
+    if (isVideo) {
+      modalImage.style.display = 'none';
+      modalVideo.style.display = 'block';
+      modalVideo.src = mediaPath;
+      modalVideo.onerror = () => {
+        modalVideo.style.display = 'none';
         photoFallback.classList.add('visible');
-      }
-    };
-    modalImage.src = candidates[0];
+      };
+    } else {
+      modalImage.style.display = 'block';
+      modalImage.alt = dayObj.title || `Día ${dayObj.day}`;
+
+      // Si la extensión en data.js no coincide (ej. subiste .png o .jpeg), prueba alternativas automáticamente
+      const baseWithoutExt = mediaPath.replace(/\.(jpg|jpeg|png|webp|heic)$/i, '');
+      const candidates = [
+        mediaPath,
+        `${baseWithoutExt}.jpeg`,
+        `${baseWithoutExt}.png`,
+        `${baseWithoutExt}.webp`,
+        `${baseWithoutExt}.heic`,
+      ].filter((v, idx, arr) => arr.indexOf(v) === idx);
+
+      let attempt = 0;
+      modalImage.onerror = async () => {
+        const failedSrc = candidates[attempt];
+        // Si es .heic y el navegador no lo soporta nativamente (ej. Chrome/Android/Windows), convertir con heic2any
+        if (/\.heic$/i.test(failedSrc) && typeof window.heic2any === 'function') {
+          try {
+            const res = await fetch(failedSrc);
+            if (res.ok) {
+              const blob = await res.blob();
+              const converted = await window.heic2any({ blob, toType: 'image/jpeg', quality: 0.9 });
+              const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
+              modalImage.onerror = null;
+              modalImage.src = URL.createObjectURL(jpegBlob);
+              return;
+            }
+          } catch {
+            // Si falla (por ejemplo abriendo como file:// local), pasar al siguiente candidato
+          }
+        }
+
+        attempt += 1;
+        if (attempt < candidates.length) {
+          modalImage.src = candidates[attempt];
+        } else {
+          modalImage.style.display = 'none';
+          photoFallback.classList.add('visible');
+        }
+      };
+      modalImage.src = candidates[0];
+    }
 
     modalEl.classList.add('open');
     modalEl.setAttribute('aria-hidden', 'false');
   }
 
   function closeSurpriseModal() {
+    modalVideo.pause();
+    modalVideo.currentTime = 0;
     modalEl.classList.remove('open');
     modalEl.setAttribute('aria-hidden', 'true');
   }
