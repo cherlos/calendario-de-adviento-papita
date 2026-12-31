@@ -1069,6 +1069,13 @@ body.time-sunset .window-glass {
   color: #2e1d10;
 }
 
+.modal-phrase a {
+  color: #9f3e31;
+  font-weight: 700;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
 .modal-prize-box {
   padding: 13px 16px;
   border: 2px dashed var(--terracotta);

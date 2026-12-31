@@ -241,7 +241,7 @@ const DAYS_DATA = [
     day: 31,
     title: 'Feliz Fin de Año',
     image: 'assets/photos/dia-31.jpg',
-    phrase: '¡Feliz Fin de Año, papita! Gracias por ser lo mejor de mi año y de todos los que vienen.',
+    phrase: 'Holi bb jeje bueno te toca abrir la cartita sin nada mas que decir: https://preeminent-sunshine-95db85.netlify.app/',
     prize: 'Gran Premio Final: ¡Una cita inolvidable planeada al 100% para ti!',
     horseCoat: '#252527',
     horseMane: '#121214',

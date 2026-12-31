@@ -180,9 +180,20 @@
     }, 2800);
   }
 
+  function formatPhraseWithLinks(text) {
+    const escaped = String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return escaped.replace(
+      /(https?:\/\/[^\s]+)/g,
+      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+  }
+
   function openSurpriseModal(dayObj) {
     modalDayTitle.textContent = dayObj.title || `Día ${dayObj.day} de diciembre`;
-    modalPhrase.textContent = dayObj.phrase;
+    modalPhrase.innerHTML = formatPhraseWithLinks(dayObj.phrase);
     modalPrize.textContent = dayObj.prize;
     fallbackDayNum.textContent = dayObj.day;
 
