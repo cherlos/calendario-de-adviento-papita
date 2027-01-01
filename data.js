@@ -242,7 +242,7 @@ const DAYS_DATA = [
     title: 'Feliz Fin de Año',
     image: 'assets/photos/dia-31.jpg',
     phrase: 'Holi bb jeje bueno te toca abrir la cartita sin nada mas que decir: https://preeminent-sunshine-95db85.netlify.app/',
-    prize: 'Gran Premio Final: ¡Una cita inolvidable planeada al 100% para ti!',
+    prize: '',
     horseCoat: '#252527',
     horseMane: '#121214',
   },

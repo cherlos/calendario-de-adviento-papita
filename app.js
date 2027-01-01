@@ -19,6 +19,7 @@
   const fallbackDayNum = document.getElementById('fallback-day-num');
   const modalPhrase = document.getElementById('modal-phrase');
   const modalPrize = document.getElementById('modal-prize');
+  const modalPrizeBox = document.querySelector('.modal-prize-box');
 
   document.getElementById('stable-title').textContent = CALENDAR_CONFIG.title;
   document.getElementById('stable-subtitle').textContent = CALENDAR_CONFIG.subtitle;
@@ -194,7 +195,13 @@
   function openSurpriseModal(dayObj) {
     modalDayTitle.textContent = dayObj.title || `Día ${dayObj.day} de diciembre`;
     modalPhrase.innerHTML = formatPhraseWithLinks(dayObj.phrase);
-    modalPrize.textContent = dayObj.prize;
+    if (dayObj.prize && dayObj.prize.trim()) {
+      modalPrize.textContent = dayObj.prize;
+      modalPrizeBox.style.display = 'block';
+    } else {
+      modalPrize.textContent = '';
+      modalPrizeBox.style.display = 'none';
+    }
     fallbackDayNum.textContent = dayObj.day;
 
     photoFallback.classList.remove('visible');
